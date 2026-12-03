@@ -8,7 +8,8 @@
 
 inline const std::string filePath = "../data/wal.txt";
 
-void addRow(const std::string &method, const std::string &key, const std::string &value, bool updateStatus) {
+void addRow(const std::string &method, const std::string &key,
+            const std::string &value, bool updateStatus) {
     std::fstream fs(filePath, std::ios::app);
     if (fs.is_open()) {
         fs << method + "-";
@@ -71,7 +72,8 @@ void writeToMemtable() {
     }
 }
 
-void writeToWAL(const std::string &method, const std::string &key, const std::string &value, bool updateStatus) {
+void writeToWAL(const std::string &method, const std::string &key,
+                const std::string &value, bool updateStatus) {
     //..
     addRow(method, key, value, updateStatus);
 }

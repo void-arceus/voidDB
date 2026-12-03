@@ -12,7 +12,9 @@ struct memTableEntry {
     std::string value;
     std::string timeStamp;
     bool isDeleted;
-    memTableEntry(std::string key, std::string value, std::string timeStamp, bool isDeleted) : key(key), value(value), timeStamp(timeStamp), isDeleted(isDeleted) {};
+    memTableEntry(std::string key, std::string value, std::string timeStamp,
+                  bool isDeleted)
+        : key(key), value(value), timeStamp(timeStamp), isDeleted(isDeleted) {};
 };
 
 struct memTable {
@@ -21,9 +23,11 @@ struct memTable {
     memTable() : size(0) {};
 };
 
-inline const std::set<std::string> methods = {"set", "get", "delete", "keys", "--help", "exit"};
+inline const std::set<std::string> methods = {"set",  "get",    "delete",
+                                              "keys", "--help", "exit"};
 
-void setData(const std::string &key, const std::string &value, bool loadingData);
+void setData(const std::string &key, const std::string &value,
+             bool loadingData);
 void getData(const std::string &key);
 void deleteData(const std::string &key, bool loadingData);
 void loadData(std::vector<std::string> &inputBuffer);

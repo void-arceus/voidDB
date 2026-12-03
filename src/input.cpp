@@ -5,7 +5,9 @@
 
 #include "../include/db/database.hpp"
 
-void getHelp() { std::cout << "Will display methods and their usage here...\n"; }
+void getHelp() {
+    std::cout << "Will display methods and their usage here...\n";
+}
 
 void handleInput(bool &flag) {
     std::string inputBuffer;
@@ -35,7 +37,8 @@ void handleInput(bool &flag) {
     }
 
     int i = 0;
-    while (i < (int)currWord.size() && (currWord[i] == ' ' || currWord[i] == '\t'))
+    while (i < (int)currWord.size() &&
+           (currWord[i] == ' ' || currWord[i] == '\t'))
         ++i;
 
     if (i < (int)currWord.size())

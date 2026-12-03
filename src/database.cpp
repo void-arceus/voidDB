@@ -5,7 +5,8 @@
 
 memTable *Table = new memTable();
 
-void setData(const std::string &key, const std::string &value, bool loadingData) {
+void setData(const std::string &key, const std::string &value,
+             bool loadingData) {
     std::vector<memTableEntry *> &entries = Table->entries;
     for (auto &entry : entries) {
         if (entry->key == key) {
@@ -24,7 +25,8 @@ void setData(const std::string &key, const std::string &value, bool loadingData)
     try {
         std::time_t currentTime = std::time(nullptr);
         std::string timeString = std::ctime(&currentTime);
-        memTableEntry *newEntry = new memTableEntry(key, value, timeString, false);
+        memTableEntry *newEntry =
+            new memTableEntry(key, value, timeString, false);
         Table->entries.push_back(newEntry);
         const std::string method = "set";
         if (!loadingData)
@@ -76,7 +78,6 @@ void getKeys() {
     if (empty)
         std::cout << "No keys found!" << std::endl;
 }
-
 void loadData(std::vector<std::string> &inputBuffer) {
     std::string method = inputBuffer[0], key = inputBuffer[1];
 
